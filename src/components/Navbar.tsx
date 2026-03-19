@@ -21,7 +21,6 @@ export default function Navbar() {
             placeholder="Search..." 
             className="border rounded-full px-4 py-2 text-sm w-48 focus:outline-none focus:ring-2 focus:ring-black"
           />
-          <button className="text-sm font-medium hover:underline">Sign In</button>
         </div>
       </div>
     </nav>

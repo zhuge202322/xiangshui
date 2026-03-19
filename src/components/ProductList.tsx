@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronUp } from 'lucide-react';
 import { Product } from '@/lib/products';
 import ProductCard from './ProductCard';
 import clsx from 'clsx';
@@ -16,10 +16,15 @@ interface ProductListProps {
 
 export default function ProductList({ products, categories }: ProductListProps) {
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [isExpanded, setIsExpanded] = useState(false);
   
   const filteredProducts = selectedCategory === 'All' 
     ? products 
     : products.filter(p => p.category === selectedCategory);
+
+  const INITIAL_VISIBLE_COUNT = 10;
+  const visibleCategories = isExpanded ? categories : categories.slice(0, INITIAL_VISIBLE_COUNT);
+  const hasMoreCategories = categories.length > INITIAL_VISIBLE_COUNT;
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -36,7 +41,7 @@ export default function ProductList({ products, categories }: ProductListProps) 
         >
           All
         </button>
-        {categories.map(cat => (
+        {visibleCategories.map(cat => (
           <button
             key={cat}
             onClick={() => setSelectedCategory(cat)}
@@ -50,6 +55,19 @@ export default function ProductList({ products, categories }: ProductListProps) 
             {cat}
           </button>
         ))}
+        
+        {hasMoreCategories && (
+          <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="px-3 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors border bg-gray-50 text-gray-600 border-gray-200 hover:bg-gray-100 flex items-center gap-1"
+          >
+            {isExpanded ? (
+              <>Less <ChevronUp size={14} /></>
+            ) : (
+              <>+{categories.length - INITIAL_VISIBLE_COUNT} More <ChevronDown size={14} /></>
+            )}
+          </button>
+        )}
       </div>
 
       {/* Grid */}
